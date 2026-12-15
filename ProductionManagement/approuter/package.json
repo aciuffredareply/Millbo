@@ -1,0 +1,11 @@
+{
+  "name": "production-management-approuter",
+  "version": "1.0.0",
+  "dependencies": {
+    "@sap/approuter": "^16.0.0",
+    "adm-zip": "^0.5.10"
+  },
+  "scripts": {
+    "start": "node start.js"
+  }
+}

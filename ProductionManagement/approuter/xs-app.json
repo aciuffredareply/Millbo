@@ -1,0 +1,50 @@
+{
+  "welcomeFile": "/production_management/productionmanagement/index.html",
+  "authenticationMethod": "route",
+  "login": {
+    "callbackEndpoint": "/production_management/login/callback"
+  },
+  "logout": {
+    "logoutEndpoint": "/production_management/do/logout"
+  },
+  "routes": [
+    {
+      "source": "^/production_management/(?:productionmanagement/)?sap/(.*)$",
+      "target": "/sap/$1",
+      "destination": "s4hana-basic",
+      "authenticationType": "xsuaa",
+      "csrfProtection": false
+    },
+    {
+      "source": "^/production_management/productionmanagement/s4user/(.*)$",
+      "target": "/$1",
+      "destination": "0M816A6_SAML_ASSERTION",
+      "authenticationType": "xsuaa",
+      "csrfProtection": false
+    },
+    {
+      "source": "^/production_management/productionmanagement/user-api(.*)$",
+      "target": "$1",
+      "service": "sap-approuter-userapi",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/production_management/productionmanagement/(.*)$",
+      "target": "$1",
+      "localDir": "resources/productionmanagement",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/production_management/productionmanagement$",
+      "target": "index.html",
+      "localDir": "resources/productionmanagement",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/production_management/(.*)$",
+      "target": "$1",
+      "service": "html5-apps-repo-rt",
+      "authenticationType": "xsuaa"
+    }
+  ]
+}
