@@ -1,0 +1,17 @@
+{
+  "name": "production-management",
+  "version": "1.0.0",
+  "description": "ProductionManagement SAPUI5 Application",
+  "scripts": {
+    "start": "ui5 serve -o index.html",
+    "build": "ui5 build --clean-dest && node scripts/zip-dist.js && node scripts/copy-approuter-resources.js"
+  },
+  "devDependencies": {
+    "@sap/ux-ui5-tooling": "^1.24.0",
+    "@ui5/cli": "^3.0.0",
+    "archiver": "^7.0.0"
+  },
+  "dependencies": {
+    "@sap/html5-app-deployer": "^7.2.4"
+  }
+}

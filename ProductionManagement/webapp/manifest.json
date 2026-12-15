@@ -1,0 +1,132 @@
+{
+  "_version": "1.58.0",
+  "sap.cloud": {
+    "service": "productionManagement"
+  },
+  "sap.app": {
+    "id": "production-management",
+    "type": "application",
+    "i18n": {
+      "bundleName": "productionManagement.i18n.i18n",
+      "supportedLocales": ["", "it"],
+      "fallbackLocale": ""
+    },
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "displayProductionManagement": {
+          "semanticObject": "ProductionManagement",
+          "action": "display",
+          "title": "{{appTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "dataSources": {
+      "productionOrder": {
+        "uri": "sap/opu/odata/sap/API_PRODUCTION_ORDER_2_SRV/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+
+
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "favIcon": "images/favicon.webp"
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "rootView": {
+      "viewName": "productionManagement.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "app"
+    },
+    "dependencies": {
+      "minUI5Version": "1.108.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.layout": {},
+        "sap.uxap": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "productionManagement.i18n.i18n",
+          "supportedLocales": ["", "it"],
+          "fallbackLocale": ""
+        }
+      },
+      "productionOrder": {
+        "dataSource": "productionOrder",
+        "preload": true,
+        "settings": {
+          "defaultCountMode": "Inline",
+          "useBatch": false
+        }
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "controlAggregation": "pages",
+        "controlId": "app"
+      },
+      "routes": [
+        {
+          "pattern": "",
+          "name": "main",
+          "target": "main"
+        },
+        {
+          "pattern": "detail/{ManufacturingOrder}",
+          "name": "detail",
+          "target": "detail"
+        }
+      ],
+      "targets": {
+        "main": {
+          "viewName": "productionManagement.view.Main",
+          "viewId": "main"
+        },
+        "detail": {
+          "viewName": "productionManagement.view.Detail",
+          "viewId": "detail"
+        }
+      }
+    }
+  }
+}

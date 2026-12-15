@@ -1,0 +1,9 @@
+{
+  "xsappname": "production-management",
+  "tenant-mode": "dedicated",
+  "scopes": [],
+  "role-templates": [],
+  "oauth2-configuration": {
+      "redirect-uris": ["https://*.cfapps.eu22.hana.ondemand.com/**"]
+  }
+}

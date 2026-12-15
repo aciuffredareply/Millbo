@@ -1,0 +1,31 @@
+.prodOrderCompactFont .sapMText,
+.prodOrderCompactFont .sapMLabel,
+.prodOrderCompactFont .sapMTitle,
+.prodOrderCompactFont .sapMInputBaseInner,
+.prodOrderCompactFont th .sapMText {
+    font-size: 0.75rem;
+}
+
+.prodOrderObjectPage .sapUxAPObjectPageSectionTitle,
+.prodOrderObjectPage .sapUxAPObjectPageSectionTitle .sapMTitle,
+.prodOrderObjectPage .sapUxAPObjectPageSubSectionTitle,
+.prodOrderObjectPage .sapUxAPObjectPageSubSectionTitle .sapMTitle {
+    font-size: 1rem;
+}
+
+.prodOrderObjectPage .sapUxAPObjectPageSection {
+    padding-top: 0.75rem;
+}
+
+.prodOrderObjectPage .sapUxAPObjectPageSection.sapUxAPObjectPageSectionFirstVisible {
+    padding-top: 0.5rem;
+}
+
+.prodOrderObjectPage .sapUxAPObjectPageSubSection {
+    padding-top: 0.5rem;
+}
+
+.prodOrderObjectPage .sapUxAPObjectPageSubSection .sapUxAPBlockContainer {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+}

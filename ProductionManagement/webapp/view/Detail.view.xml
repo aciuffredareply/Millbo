@@ -1,0 +1,271 @@
+<mvc:View
+    controllerName="productionManagement.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+    <uxap:ObjectPageLayout id="detailPage" class="prodOrderObjectPage" showTitleInHeaderContent="false" showFooter="true">
+        <uxap:headerTitle>
+            <uxap:ObjectPageHeader
+                id="detailHeader"
+                objectTitle="{parts: [{path: 'productionOrder>ManufacturingOrder'}, {path: 'productionOrderItem>/Batch'}], formatter: '.formatOrderTitle'}"
+                objectSubtitle="{i18n>detailObjectSubtitle}">
+                <uxap:navigationBar>
+                    <Bar id="detailNavBar">
+                        <contentLeft>
+                            <Button icon="sap-icon://nav-back" press=".onNavBack" id="navBackButton" />
+                        </contentLeft>
+                    </Bar>
+                </uxap:navigationBar>
+            </uxap:ObjectPageHeader>
+        </uxap:headerTitle>
+        <uxap:headerContent>
+            <layout:VerticalLayout id="headerContentLayout">
+                <ObjectAttribute id="headerOrderTypeAttr" title="{i18n>detailOrderType}" text="{productionOrder>ManufacturingOrderType}" />
+            </layout:VerticalLayout>
+            <layout:VerticalLayout id="headerQuantityLayout">
+                <ObjectAttribute id="headerQuantityAttr" title="{i18n>detailQuantity}" text="{productionOrder>TotalQuantity} {productionOrder>ProductionUnit}" />
+            </layout:VerticalLayout>
+        </uxap:headerContent>
+        <uxap:sections>
+            <uxap:ObjectPageSection id="generalSection" title="{i18n>detailTabGeneral}" showTitle="false">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection id="generalSubSection" title="">
+                        <layout:Grid
+                            id="generalGrid"
+                            class="sapUiMediumMarginTop sapUiSmallMarginBeginEnd"
+                            defaultSpan="XL6 L6 M12 S12">
+                            <form:SimpleForm
+                                id="generalFormLeft"
+                                editable="true"
+                                class="sapUiSizeCompact sapUiMediumMarginBegin"
+                                layout="ResponsiveGridLayout"
+                                labelSpanXL="4"
+                                labelSpanL="4"
+                                labelSpanM="4"
+                                labelSpanS="12"
+                                adjustLabelSpan="false"
+                                emptySpanXL="0"
+                                emptySpanL="0"
+                                emptySpanM="0"
+                                emptySpanS="0"
+                                columnsXL="1"
+                                columnsL="1"
+                                columnsM="1">
+                                <form:content>
+                                    <Label id="lblMaterial" text="{i18n>detailMaterial}" />
+                                    <Text id="txtMaterial" text="{parts: [{path: 'productionOrder>Material'}, {path: 'materialDescription>/Text'}], formatter: '.formatMaterial'}" />
+
+                                    <Label id="lblPlant" text="{i18n>detailPlant}" />
+                                    <Text id="txtPlant" text="{productionOrder>Plant}" />
+
+                                    <Label id="lblQuantity" text="{i18n>detailQuantity}" />
+                                    <Text id="txtQuantity" text="{productionOrder>TotalQuantity} {productionOrder>ProductionUnit}" />
+
+                                    <Label id="lblStorageLocation" text="{i18n>detailStorageLocation}" />
+                                    <Text id="txtStorageLocation" text="{productionOrder>StorageLocation}" />
+                                </form:content>
+                            </form:SimpleForm>
+                            <form:SimpleForm
+                                id="generalFormRight"
+                                editable="true"
+                                class="sapUiSizeCompact"
+                                layout="ResponsiveGridLayout"
+                                labelSpanXL="4"
+                                labelSpanL="4"
+                                labelSpanM="4"
+                                labelSpanS="12"
+                                adjustLabelSpan="false"
+                                emptySpanXL="0"
+                                emptySpanL="0"
+                                emptySpanM="0"
+                                emptySpanS="0"
+                                columnsXL="1"
+                                columnsL="1"
+                                columnsM="1">
+                                <form:content>
+                                    <Label id="lblStorageType" text="{i18n>detailStorageType}" />
+                                    <Text id="txtStorageType" text="{storageBinDetails>/EWMStorageType}" />
+
+                                    <Label id="lblPostingDate" text="{i18n>detailPostingDate}" />
+                                    <Text id="txtPostingDate" text="{path: 'uiState>/postingDate', formatter: '.formatPostingDate'}" />
+
+                                    <Label id="lblStorageBin" text="{i18n>detailStorageBin}" />
+                                    <Text id="txtStorageBin" text="{storageBinDetails>/EWMStorageBin}" />
+
+                                    <Label id="lblProductionLine" text="{i18n>detailProductionLine}" />
+                                    <Text id="txtProductionLine" text="{productionLine>/WorkCenter}" />
+                                </form:content>
+                            </form:SimpleForm>
+                        </layout:Grid>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+            <uxap:ObjectPageSection id="lineeSection" title="{i18n>detailTabLinee}" showTitle="false">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection id="lineeSubSection" title="">
+                        <VBox id="lineeContentBox" alignItems="Center" width="100%">
+                            <HBox id="lineeQuantitiesBox" class="sapUiSmallMarginTop sapUiSmallMarginBottom" alignItems="Center" justifyContent="Center" width="100%">
+                                <Label id="lblPackedQtyAUoM" text="{i18n>detailPackedQtyAUoM}" class="sapUiTinyMarginEnd" />
+                                <Input id="inpPackedQtyAUoM" value="{packingSummary>/PackedQtyAUoM}" description="{productionOrder>ProductionUnit}" editable="false" width="9rem" fieldWidth="6rem" class="sapUiMediumMarginEnd" />
+                                <Label id="lblUnpackedQtyAUoM" text="{i18n>detailUnpackedQtyAUoM}" class="sapUiTinyMarginEnd" />
+                                <Input id="inpUnpackedQtyAUoM" value="{packingSummary>/UnpackedQtyAUoM}" description="{productionOrder>ProductionUnit}" editable="false" width="9rem" fieldWidth="6rem" />
+                            </HBox>
+                            <Table id="lineeTable" width="100%" mode="None" noDataText="{i18n>detailTableNoData}" items="{lineeItems>/items}">
+                                <columns>
+                                    <Column id="colPackagingMaterial">
+                                        <Text id="colHdrPackagingMaterial" text="{i18n>detailColPackagingMaterial}" />
+                                    </Column>
+                                    <Column id="colHuType">
+                                        <Text id="colHdrHuType" text="{i18n>detailColHuType}" />
+                                    </Column>
+                                    <Column id="colHuTypeDescription">
+                                        <Text id="colHdrHuTypeDescription" text="{i18n>detailColHuTypeDescription}" />
+                                    </Column>
+                                    <Column id="colQuantityAU">
+                                        <Text id="colHdrQuantityAU" text="{i18n>detailColQuantityAU}" />
+                                    </Column>
+                                    <Column id="colUnit">
+                                        <Text id="colHdrUnit" text="{i18n>detailColUnit}" />
+                                    </Column>
+                                    <Column id="colMaterialExpiryDate">
+                                        <Text id="colHdrMaterialExpiryDate" text="{i18n>detailColMaterialExpiryDate}" />
+                                    </Column>
+                                    <Column id="colToggleEdit" hAlign="End" width="8rem" />
+
+                                </columns>
+                                <items>
+                                    <ColumnListItem id="lineeItem">
+                                        <cells>
+                                            <Input
+                                                id="inpLineePackagingMaterial"
+                                                visible="{lineeItems>isNew}"
+                                                editable="{uiState>/tableEditable}"
+                                                value="{lineeItems>PackagingMaterial}"
+                                                showValueHelp="true"
+                                                valueHelpRequest=".onPackagingMaterialValueHelpRequest"
+                                                liveChange=".onLineePackagingMaterialLiveChange"
+                                                showSuggestion="true"
+                                                suggest=".onLineePackagingMaterialSuggest"
+                                                suggestionItemSelected=".onLineePackagingMaterialSuggestionItemSelected"
+                                                suggestionItems="{productList>/items}">
+                                                <suggestionItems>
+                                                    <core:ListItem key="{productList>key}" text="{productList>key}" additionalText="{productList>description}" />
+                                                </suggestionItems>
+                                            </Input>
+                                            <Text id="txtLineeHuType" text="{lineeItems>HuType}" />
+                                            <Text id="txtLineeHuTypeDescription" text="{lineeItems>HuTypeDescription}" />
+                                            <Input id="inpLineeQuantityAU" value="{lineeItems>QuantityAU}" visible="{lineeItems>isNew}" editable="{uiState>/tableEditable}" liveChange=".onLineeQuantityLiveChange" />
+                                            <Text id="txtLineeUnit" text="{lineeItems>Unit}" />
+                                            <DatePicker id="inpLineeMaterialExpiryDate" dateValue="{lineeItems>MaterialExpiryDate}" editable="{uiState>/tableEditable}" change=".onLineeMaterialExpiryDateChange" />
+                                            <Button
+                                                id="toggleLineeEditButton"
+                                                text="{= ${uiState>/tableEditable} ? ${i18n>detailConfirmButton} : ${i18n>detailEditButton} }"
+                                                enabled="{uiState>/isConfirmEnabled}"
+                                                press=".onToggleLineeEdit" />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </VBox>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+        </uxap:sections>
+        <uxap:footer>
+            <OverflowToolbar id="detailFooter">
+                <ToolbarSpacer id="footerSpacer" />
+                <Button id="createPalletButton" text="{i18n>detailCreatePalletButton}" type="Emphasized" enabled="{= !${uiState>/tableEditable} }" press=".onCreatePallet" />
+                <Button id="createLastPalletButton" text="{i18n>detailCreateLastPalletButton}" type="Reject" enabled="{= !${uiState>/tableEditable} }" press=".onCreateLastPallet" />
+            </OverflowToolbar>
+        </uxap:footer>
+    </uxap:ObjectPageLayout>
+    <Dialog id="createLastPalletDialog" title="{i18n>detailCreateLastPalletButton}" contentWidth="20rem" busyIndicatorDelay="0">
+        <content>
+            <form:SimpleForm
+                id="createLastPalletForm"
+                editable="true"
+                class="sapUiSizeCompact"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="4"
+                labelSpanL="4"
+                labelSpanM="4"
+                labelSpanS="12"
+                adjustLabelSpan="false"
+                emptySpanXL="0"
+                emptySpanL="0"
+                emptySpanM="0"
+                emptySpanS="0"
+                columnsXL="1"
+                columnsL="1"
+                columnsM="1">
+                <form:content>
+                    <Label id="lblLastPalletQuantityAU" text="{i18n>detailColQuantityAU}" />
+                    <Input id="inpLastPalletQuantityAU" value="{lastPalletDialog>/QuantityAU}" />
+
+                    <Label id="lblLastPalletUnit" text="{i18n>detailColUnit}" />
+                    <Select
+                        id="inpLastPalletUnit"
+                        selectedKey="{lastPalletDialog>/Unit}"
+                        items="{path: 'lastPalletDialog>/UnitOptions', templateShareable: false}">
+                        <core:Item id="lastPalletUnitItem" key="{lastPalletDialog>key}" text="{lastPalletDialog>text}" />
+                    </Select>
+                </form:content>
+            </form:SimpleForm>
+        </content>
+        <footer>
+            <OverflowToolbar id="createLastPalletDialogFooter">
+                <ToolbarSpacer id="createLastPalletDialogFooterSpacer" />
+                <Button id="createLastPalletCancelButton" text="{i18n>detailCancelButton}" press=".onCreateLastPalletCancel" />
+                <Button id="createLastPalletConfirmButton" text="{i18n>detailCreateLastPalletButton}" type="Reject" enabled="{= ${lastPalletDialog>/QuantityAU} !== '' &amp;&amp; ${lastPalletDialog>/QuantityAU} !== null &amp;&amp; ${lastPalletDialog>/QuantityAU} !== undefined }" press=".onCreateLastPalletConfirm" />
+            </OverflowToolbar>
+        </footer>
+    </Dialog>
+    <Dialog id="palletCreatedDialog" title="{i18n>detailCreatePalletButton}" contentWidth="20rem">
+        <content>
+            <VBox id="palletCreatedContentBox" class="sapUiSmallMargin">
+                <Text id="txtPalletCreatedMessage" text="{palletCreatedDialog>/Message}" class="sapUiTinyMarginBottom" />
+                <Text id="txtPalletCreatedHandlingUnit" text="{palletCreatedDialog>/HandlingUnitLine}" />
+            </VBox>
+        </content>
+        <footer>
+            <OverflowToolbar id="palletCreatedDialogFooter">
+                <ToolbarSpacer id="palletCreatedDialogFooterSpacer" />
+                <Button id="palletCreatedCloseButton" text="{i18n>detailCloseButton}" press=".onPalletCreatedClose" />
+            </OverflowToolbar>
+        </footer>
+    </Dialog>
+    <Dialog id="packagingMaterialValueHelpDialog" title="{i18n>detailColPackagingMaterial}" contentWidth="20rem" contentHeight="24rem">
+        <content>
+            <VBox id="packagingMaterialValueHelpSearchWrapper" class="sapUiMediumMarginBeginEnd">
+                <SearchField
+                    id="packagingMaterialValueHelpSearch"
+                    width="100%"
+                    placeholder="{i18n>detailPackagingMaterialFilterPlaceholder}"
+                    liveChange=".onPackagingMaterialValueHelpSearch"
+                    search=".onPackagingMaterialValueHelpSearch" />
+            </VBox>
+            <List
+                id="packagingMaterialValueHelpList"
+                noDataText="{= ${productList>/query} ? ${i18n>detailTableNoData} : ${i18n>detailPackagingMaterialTypeToSearch} }"
+                items="{path: 'productList>/items', templateShareable: false}">
+                <StandardListItem
+                    id="packagingMaterialValueHelpItem"
+                    title="{= ${productList>description} || ${productList>key} }"
+                    description="{= ${productList>description} ? ${productList>key} : '' }"
+                    type="Active"
+                    press=".onPackagingMaterialValueHelpItemPress" />
+            </List>
+        </content>
+        <footer>
+            <OverflowToolbar id="packagingMaterialValueHelpFooter">
+                <Button id="packagingMaterialValueHelpClearButton" icon="sap-icon://delete" text="{i18n>detailClearValueButton}" press=".onPackagingMaterialValueHelpClear" />
+                <ToolbarSpacer id="packagingMaterialValueHelpFooterSpacer" />
+                <Button id="packagingMaterialValueHelpCloseButton" icon="sap-icon://decline" text="{i18n>detailCloseButton}" press=".onPackagingMaterialValueHelpClose" />
+            </OverflowToolbar>
+        </footer>
+    </Dialog>
+</mvc:View>

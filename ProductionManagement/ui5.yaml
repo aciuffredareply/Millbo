@@ -1,0 +1,8 @@
+specVersion: '2.0'
+metadata:
+  name: production-management
+type: application
+resources:
+  configuration:
+    paths:
+      webapp: webapp

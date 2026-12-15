@@ -1,0 +1,112 @@
+<mvc:View
+    controllerName="productionManagement.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <!-- Loading centrale finché la lista non è definitiva (vedi ui>/countLoading nel controller). -->
+    <Page id="mainPage" title="{i18n>mainTitle}" class="sapUiResponsiveContentPadding" busy="{ui>/countLoading}" busyIndicatorDelay="0">
+        <content>
+            <Panel id="filterPanel" class="prodOrderCompactFont" width="auto">
+                <content>
+                    <HBox id="filterBox" wrap="Wrap">
+                        <VBox id="filterProductionOrderBox" class="sapUiTinyMarginEnd sapUiSmallMarginBottom">
+                            <Label id="lblFilterProductionOrder" text="{i18n>mainFilterProductionOrder}" />
+                            <Input id="filterProductionOrder" placeholder="{i18n>mainFilterPlaceholder}" showClearIcon="true" width="12rem" liveChange=".onFilterChange">
+                                <customData>
+                                    <core:CustomData key="property" value="ManufacturingOrder" />
+                                </customData>
+                            </Input>
+                        </VBox>
+                        <VBox id="filterProductionOrderTypeBox" class="sapUiTinyMarginEnd sapUiSmallMarginBottom">
+                            <Label id="lblFilterProductionOrderType" text="{i18n>mainFilterOrderType}" />
+                            <Input id="filterProductionOrderType" placeholder="{i18n>mainFilterPlaceholder}" showClearIcon="true" width="12rem" liveChange=".onFilterChange">
+                                <customData>
+                                    <core:CustomData key="property" value="ManufacturingOrderType" />
+                                </customData>
+                            </Input>
+                        </VBox>
+                        <VBox id="filterProductionPlantBox" class="sapUiTinyMarginEnd sapUiSmallMarginBottom">
+                            <Label id="lblFilterProductionPlant" text="{i18n>mainFilterPlant}" />
+                            <Input id="filterProductionPlant" placeholder="{i18n>mainFilterPlaceholder}" showClearIcon="true" width="12rem" liveChange=".onFilterChange">
+                                <customData>
+                                    <core:CustomData key="property" value="ProductionPlant" />
+                                </customData>
+                            </Input>
+                        </VBox>
+                        <VBox id="filterMaterialBox" class="sapUiTinyMarginEnd sapUiSmallMarginBottom">
+                            <Label id="lblFilterMaterial" text="{i18n>mainFilterMaterial}" />
+                            <Input id="filterMaterial" placeholder="{i18n>mainFilterPlaceholder}" showClearIcon="true" width="12rem" liveChange=".onFilterChange">
+                                <customData>
+                                    <core:CustomData key="property" value="Material" />
+                                </customData>
+                            </Input>
+                        </VBox>
+                        <VBox id="filterWorkcenterBox" class="sapUiTinyMarginEnd sapUiSmallMarginBottom">
+                            <Label id="lblFilterWorkcenter" text="{i18n>mainFilterProductionLine}" />
+                            <Input id="filterWorkcenter" placeholder="{i18n>mainFilterPlaceholder}" showClearIcon="true" width="12rem" liveChange=".onFilterChange">
+                                <customData>
+                                    <core:CustomData key="property" value="Workcenter" />
+                                </customData>
+                            </Input>
+                        </VBox>
+                    </HBox>
+                </content>
+            </Panel>
+
+            <Table
+                id="productionOrderTable"
+                class="sapUiSizeCompact prodOrderCompactFont"
+                items="{path: 'orders>/items'}"
+                growing="true"
+                growingThreshold="100"
+                noDataText="{i18n>mainTableNoData}"
+                updateFinished=".onTableUpdateFinished">
+                <headerToolbar>
+                    <Toolbar id="tableToolbar">
+                        <!-- Il conteggio si mostra solo quando la lista è definitiva (vedi ui>/countLoading nel controller). -->
+                        <Title id="tableTitle" text="{= ${i18n>mainTableTitle} + (${ui>/countLoading} ? '' : ' (' + ${ui>/count} + ')') }" />                    </Toolbar>
+                </headerToolbar>
+                <columns>
+                    <Column id="colProductionOrder">
+                        <Link id="colProductionOrderLbl" press=".onColumnHeaderPress" text="{= ${i18n>mainColProductionOrder} + (${sort>/key} === 'ManufacturingOrder' ? (${sort>/descending} ? ' ▼' : ' ▲') : '') }"><customData><core:CustomData key="sortKey" value="ManufacturingOrder" /></customData></Link>
+                    </Column>
+                    <Column id="colProductionOrderType">
+                        <Link id="colProductionOrderTypeLbl" press=".onColumnHeaderPress" text="{= ${i18n>mainColOrderType} + (${sort>/key} === 'ManufacturingOrderType' ? (${sort>/descending} ? ' ▼' : ' ▲') : '') }"><customData><core:CustomData key="sortKey" value="ManufacturingOrderType" /></customData></Link>
+                    </Column>
+                    <Column id="colProductionPlant">
+                        <Link id="colProductionPlantLbl" press=".onColumnHeaderPress" text="{= ${i18n>mainColPlant} + (${sort>/key} === 'ProductionPlant' ? (${sort>/descending} ? ' ▼' : ' ▲') : '') }"><customData><core:CustomData key="sortKey" value="ProductionPlant" /></customData></Link>
+                    </Column>
+                    <Column id="colMaterial">
+                        <Link id="colMaterialLbl" press=".onColumnHeaderPress" text="{= ${i18n>mainColMaterial} + (${sort>/key} === 'Material' ? (${sort>/descending} ? ' ▼' : ' ▲') : '') }"><customData><core:CustomData key="sortKey" value="Material" /></customData></Link>
+                    </Column>
+                    <Column id="colDescription">
+                        <Link id="colDescriptionLbl" press=".onColumnHeaderPress" text="{= ${i18n>mainColDescription} + (${sort>/key} === 'description' ? (${sort>/descending} ? ' ▼' : ' ▲') : '') }"><customData><core:CustomData key="sortKey" value="description" /></customData></Link>
+                    </Column>
+                    <Column id="colWorkcenter">
+                        <Link id="colWorkcenterLbl" press=".onColumnHeaderPress" text="{= ${i18n>mainColProductionLine} + (${sort>/key} === 'workcenter' ? (${sort>/descending} ? ' ▼' : ' ▲') : '') }"><customData><core:CustomData key="sortKey" value="workcenter" /></customData></Link>
+                    </Column>
+                    <Column id="colTotalQty" hAlign="End">
+                        <Link id="colTotalQtyLbl" press=".onColumnHeaderPress" text="{= ${i18n>mainColQuantity} + (${sort>/key} === 'TotalQuantity' ? (${sort>/descending} ? ' ▼' : ' ▲') : '') }"><customData><core:CustomData key="sortKey" value="TotalQuantity" /></customData></Link>
+                    </Column>
+                    <Column id="colQtyUnit">
+                        <Link id="colQtyUnitLbl" press=".onColumnHeaderPress" text="{= ${i18n>mainColUnit} + (${sort>/key} === 'ProductionUnit' ? (${sort>/descending} ? ' ▼' : ' ▲') : '') }"><customData><core:CustomData key="sortKey" value="ProductionUnit" /></customData></Link>
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem id="stockRow" type="Navigation" press=".onItemPress">
+                        <cells>
+                            <Text id="cellProductionOrder" text="{orders>ManufacturingOrder}" />
+                            <Text id="cellProductionOrderType" text="{orders>ManufacturingOrderType}" />
+                            <Text id="cellProductionPlant" text="{orders>ProductionPlant}" />
+                            <Text id="cellMaterial" text="{orders>Material}" />
+                            <Text id="cellDescription" text="{parts: [{path: 'orders>Material'}, {path: 'productDescriptions>/map'}], formatter: '.formatDescription'}" />
+                            <Text id="cellWorkcenter" text="{parts: [{path: 'orders>ManufacturingOrder'}, {path: 'workcenters>/map'}], formatter: '.formatWorkcenter'}" />
+                            <Text id="cellTotalQty" text="{orders>TotalQuantity}" />
+                            <Text id="cellQtyUnit" text="{orders>ProductionUnit}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

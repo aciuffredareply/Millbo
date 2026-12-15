@@ -1,0 +1,30 @@
+{
+  "welcomeFile": "index.html",
+  "authenticationMethod": "route",
+  "routes": [
+    {
+      "source": "^/user-api(.*)$",
+      "target": "$1",
+      "service": "sap-approuter-userapi",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/s4user/(.*)$",
+      "target": "/$1",
+      "destination": "0M816A6_SAML_ASSERTION",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/sap/opu/odata4/sap/api_whse_inb_delivery_2/(.*)$",
+      "target": "/sap/opu/odata4/sap/api_whse_inb_delivery_2/$1",
+      "destination": "s4hana-whse-inbound-delivery",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/sap/(.*)$",
+      "target": "/sap/$1",
+      "destination": "0M816A6_SAML_ASSERTION",
+      "authenticationType": "xsuaa"
+    }
+  ]
+}
